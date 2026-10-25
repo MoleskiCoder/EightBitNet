@@ -35,6 +35,11 @@
                 this._logger.Debug($"Ignoring empty line");
                 return;
             }
+            if (line.StartsWith('#'))
+            {
+                this._logger.Debug($"Ignoring comment line");
+                return;
+            }
             this._logger.Debug($"Parsing: {line}");
             var elements = line.Split(' ', '\t');
             Debug.Assert(elements is not null);
