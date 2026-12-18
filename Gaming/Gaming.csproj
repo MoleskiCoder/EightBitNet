@@ -19,7 +19,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="SDL3-CS" Version="3.4.18.1" />
+    <PackageReference Include="SDL3-CS" Version="3.4.20" />
   </ItemGroup>
 
   <ItemGroup>
