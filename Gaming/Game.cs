@@ -81,6 +81,8 @@
             this.Renderer.Handle = SDL.CreateRenderer(this.Window, null);
             Wrapper.MaybeThrowException(this.Renderer, "Unable to create renderer: ");
 
+            Wrapper.MaybeThrowException(SDL.HideCursor(), "Unable to hide cursor");
+
             this._vsync = this.UseVSYNC;
             if (this._vsync)
             {
