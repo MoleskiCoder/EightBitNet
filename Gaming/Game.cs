@@ -74,12 +74,20 @@
 
             this.Window.Handle = SDL.CreateWindow(this.Title, this.WindowWidth, this.WindowHeight, 0L);
             Wrapper.MaybeThrowException(this.Window, "Unable to create window");
+
             var displayId = SDL.GetDisplayForWindow(this.Window);
             Wrapper.MaybeThrowException(displayId != 0, "Unable to obtain display ID for window");
             var currentDisplayMode = SDL.GetCurrentDisplayMode(displayId);
             Wrapper.MaybeThrowException(currentDisplayMode.HasValue, "Unable to obtain window mode");
             this.Renderer.Handle = SDL.CreateRenderer(this.Window, null);
             Wrapper.MaybeThrowException(this.Renderer, "Unable to create renderer: ");
+
+            Wrapper.MaybeThrowException(
+                SDL.SetRenderLogicalPresentation(
+                    this.Renderer,
+                    this.RasterWidth, this.RasterHeight,
+                    SDL.RendererLogicalPresentation.Letterbox),
+                "Unable to letterbox the display");
 
             Wrapper.MaybeThrowException(SDL.HideCursor(), "Unable to hide cursor");
 
@@ -276,7 +284,6 @@
             var fullscreen = (SDL.GetWindowFlags(this.Window) & SDL.WindowFlags.Fullscreen) > 0L;
             var success = SDL.SetWindowFullscreen(this.Window, !fullscreen);
             Wrapper.MaybeThrowException(success, "Failed to toggle window full screen setting");
-            Wrapper.MaybeThrowException(success ? SDL.ShowCursor() : SDL.HideCursor(), "Failed to toggle cursor show/hide");
         }
 
         protected virtual bool HandleKeyDown(SDL.Keycode key) => key == SDL.Keycode.F12;
